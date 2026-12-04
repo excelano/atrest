@@ -56,7 +56,7 @@ On Linux and macOS, `Seal` encrypts with AES-256-GCM under a key it keeps in the
 
 A file sealed under the Secret Service opens only while its collection is unlocked. When it is locked again, as after a reboot on a machine whose session does not unlock it, `Open` reports `ErrLocked`, which is also an `ErrCannotOpen`, and `Unlock` asks the Secret Service to show its own prompt for the keyring's password, so a caller can offer the user that instead of discarding the file. The prompt is a window on the user's display; a process without one, such as an SSH session, is told so and the file stays closed.
 
-Where nothing is reachable — no D-Bus session and no usable keyring, a locked Keychain, a container whose seccomp profile blocks the kernel keyring call — `Seal` returns its input unchanged rather than failing, so the caller's file stays plaintext and its protection is whatever file mode the caller gives it. This can happen even though `Available` reports true, since availability is a property of the platform and reachability is a property of the moment.
+Where nothing is reachable (no D-Bus session and no usable keyring, a locked Keychain, a container whose seccomp profile blocks the kernel keyring call), `Seal` returns its input unchanged rather than failing, so the caller's file stays plaintext and its protection is whatever file mode the caller gives it. This can happen even though `Available` reports true, since availability is a property of the platform and reachability is a property of the moment.
 
 Sealing protects a file that leaves its context. It does not protect a file from other programs running as the same user, on any platform, because the operating system opens sealed data for any of them.
 
